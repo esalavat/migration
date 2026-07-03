@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Migration — Endless Flight</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- In-game HUD -->
+<div id="hud" class="hidden">
+  <div id="meters">
+    <div class="meter"><span class="meter-icon">🍒</span><div class="meter-track"><div id="food-bar" class="meter-fill food"></div></div></div>
+    <div class="meter"><span class="meter-icon">💧</span><div class="meter-track"><div id="water-bar" class="meter-fill water"></div></div></div>
+  </div>
+  <div id="compass">
+    <div id="compass-arrow">➤</div>
+    <div id="distance">0 m</div>
+  </div>
+  <div id="run-feathers"><span class="feather-ico">🪶</span><span id="run-feathers-count">0</span></div>
+  <div id="indicators"></div>
+  <div id="powerup-toast" class="hidden"></div>
+  <div id="hint">drag anywhere to steer<br><span class="hint-sub">up / down changes altitude</span></div>
+</div>
+
+<!-- Title screen -->
+<div id="menu" class="screen">
+  <div class="menu-inner">
+    <h1 class="title">MIGRATION</h1>
+    <p class="tagline">The flock left without you.<br>Fly north. Survive. Go farther.</p>
+    <div id="best-line">Best flight: <b id="best-distance">0 m</b></div>
+    <div class="bank-line"><span class="feather-ico">🪶</span><span id="menu-feathers">0</span></div>
+    <button id="btn-fly" class="btn primary">Take Flight</button>
+    <button id="btn-shop" class="btn">Upgrades</button>
+    <p class="controls-hint">Drag to steer &nbsp;·&nbsp; collect 🍒 food &amp; 💧 water &nbsp;·&nbsp; avoid hawks</p>
+  </div>
+</div>
+
+<!-- Upgrade shop -->
+<div id="shop" class="screen hidden">
+  <div class="menu-inner wide">
+    <h2>Upgrades</h2>
+    <div class="bank-line"><span class="feather-ico">🪶</span><span id="shop-feathers">0</span></div>
+    <div id="upgrade-list"></div>
+    <button id="btn-iap" class="btn gold">✨ Feather Packs</button>
+    <button id="btn-shop-back" class="btn">Back</button>
+  </div>
+</div>
+
+<!-- Death screen -->
+<div id="death" class="screen hidden">
+  <div class="menu-inner">
+    <h2 id="death-title">Journey's End</h2>
+    <p id="death-cause"></p>
+    <div class="stat-line">Distance: <b id="death-distance">0 m</b></div>
+    <div class="stat-line" id="new-best" style="display:none">✦ New best! ✦</div>
+    <div class="stat-line">Feathers earned: <span class="feather-ico">🪶</span><b id="death-feathers">0</b></div>
+    <button id="btn-again" class="btn primary">Fly Again</button>
+    <button id="btn-death-shop" class="btn">Upgrades</button>
+    <button id="btn-death-menu" class="btn subtle">Menu</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

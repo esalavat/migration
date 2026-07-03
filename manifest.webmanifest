@@ -1,0 +1,13 @@
+{
+  "name": "Migration — Endless Flight",
+  "short_name": "Migration",
+  "description": "Fly north. Survive. Go farther. A low-poly endless-flight roguelike.",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1a1033",
+  "theme_color": "#1a1033",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
